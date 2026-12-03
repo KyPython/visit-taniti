@@ -1,0 +1,32 @@
+# Accessibility + diff-hygiene gate (grace mode during rollout).
+# Consumes the shared reusable workflows from KyLamportLogic/buildlogic-governance.
+# Grace mode: runs and reports but does not block merge until branch protection
+# is enabled by a human after main is green (REQ-D3).
+name: Accessibility
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  level-a:
+    # Pinned to buildlogic-governance main SHA 24efd08 (includes ChromeDriver + execFileSync fixes).
+    # SHA pin satisfies REQ-A6/J3 and policy/zizmor unpinned-action rules.
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    uses: KyLamportLogic/buildlogic-governance/.github/workflows/accessibility.reusable.yml@24efd08e5228824fb928e1155de8c1dcffeafe7b
+    with:
+      governance-ref: 24efd08e5228824fb928e1155de8c1dcffeafe7b
+
+  diff-hygiene:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: KyLamportLogic/buildlogic-governance/.github/workflows/diff-hygiene.reusable.yml@24efd08e5228824fb928e1155de8c1dcffeafe7b
+    with:
+      governance-ref: 24efd08e5228824fb928e1155de8c1dcffeafe7b
