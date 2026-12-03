@@ -16,6 +16,4 @@ prototype meets AA without eyeballing hex codes.
 
 #### Acceptance Criteria
 
-1. TAN-1.1 WHEN white text sits on coral or coral-hover, or coral text
-   sits on sand or white, THEN the WCAG 2.2 contrast ratio SHALL be at
-   least 4.5 to 1.
+1. TAN-1.1 WHEN white text sits on coral or coral-hover, or coral text sits on sand or white, THEN the WCAG 2.2 contrast ratio SHALL be at least 4.5 to 1.
