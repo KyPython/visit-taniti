@@ -13,20 +13,20 @@ permissions:
 
 jobs:
   level-a:
-    # Pinned to the ChromeDriver compatibility fix in buildlogic-governance #35.
+    # Pinned to buildlogic-governance main SHA 24efd08 (includes ChromeDriver + execFileSync fixes).
     # SHA pin satisfies REQ-A6/J3 and policy/zizmor unpinned-action rules.
     permissions:
       contents: read
       checks: write
       pull-requests: write
-    uses: KyLamportLogic/buildlogic-governance/.github/workflows/accessibility.reusable.yml@1e04c1671bb8173b63ab1c19fd234800e64e4231
+    uses: KyLamportLogic/buildlogic-governance/.github/workflows/accessibility.reusable.yml@24efd08e5228824fb928e1155de8c1dcffeafe7b
     with:
-      governance-ref: 1e04c1671bb8173b63ab1c19fd234800e64e4231
+      governance-ref: 24efd08e5228824fb928e1155de8c1dcffeafe7b
 
   diff-hygiene:
     permissions:
       contents: read
       pull-requests: write
-    uses: KyLamportLogic/buildlogic-governance/.github/workflows/diff-hygiene.reusable.yml@893aba560a69c091fe03313c5af19fe392ddf791
+    uses: KyLamportLogic/buildlogic-governance/.github/workflows/diff-hygiene.reusable.yml@24efd08e5228824fb928e1155de8c1dcffeafe7b
     with:
-      governance-ref: 893aba560a69c091fe03313c5af19fe392ddf791
+      governance-ref: 24efd08e5228824fb928e1155de8c1dcffeafe7b
